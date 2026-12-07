@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dr-agramonte-v56';
+const CACHE_NAME = 'dr-agramonte-v57';
 const urlsToCache = [
     '/',
     '/index.html',
@@ -11,6 +11,7 @@ const urlsToCache = [
     '/sobre-mi.html',
     '/testimonios.html',
     '/privacidad.html',
+    '/aviso-legal.html',
     '/offline.html',
     '/css/dr-agramonte.css',
     '/css/pages-extra.css',
