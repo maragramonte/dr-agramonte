@@ -135,6 +135,14 @@ jobs:
       - name: Probar seo-comprobar.mjs
         run: bash scripts/tests/seo-comprobar.test.sh
 
+      # Un dato legal a medias (NIF, colegiado…) no puede llegar a producción.
+      - name: Sin datos [PENDIENTE] en las páginas
+        run: |
+          if grep -rn "\[PENDIENTE" frontend/ --include=*.html; then
+            echo "::error::Quedan datos marcados como [PENDIENTE] en la web."
+            exit 1
+          fi
+
       # Font Awesome va recortado a los iconos que usa la web: uno nuevo hay que añadirlo.
       - name: Iconos dentro del recorte de Font Awesome
         run: node scripts/iconos-comprobar.mjs
