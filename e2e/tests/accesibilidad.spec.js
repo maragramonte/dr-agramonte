@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { simularApi } from './api-simulada.js';
 
-const PAGINAS = ['/index.html', '/servicios.html', '/sobre-mi.html', '/contacto.html', '/reservar.html', '/privacidad.html', '/testimonios.html'];
+const PAGINAS = ['/index.html', '/servicios.html', '/sobre-mi.html', '/contacto.html', '/reservar.html', '/privacidad.html', '/aviso-legal.html', '/testimonios.html'];
 
 test.beforeEach(async ({ page }) => {
     await simularApi(page);
