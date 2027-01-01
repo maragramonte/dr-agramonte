@@ -28,6 +28,7 @@ const urlsToCache = [
     '/js/modules/html.js',
     // Los importa reserva.js (y centros.js también hero-reserva.js): mismo caso que html.js.
     '/js/modules/centros.js',
+    '/js/modules/agenda.js',
     '/js/modules/festivos.js',
     '/js/pages/dr-agramonte.js',
     '/js/pages/reserva.js',

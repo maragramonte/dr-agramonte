@@ -119,11 +119,12 @@ Viven en [`e2e/`](../e2e), fuera de `frontend/`. No es un capricho: `frontend/` 
 tal cual (nginx lo monta y el `Dockerfile` lo copia dentro del jar), así que un
 `node_modules` o un informe de pruebas ahí dentro acabaría servido en la web.
 
-Son 47 pruebas en siete ficheros:
+Son 50 pruebas en ocho ficheros:
 
 | Fichero | Qué comprueba |
 |---------|---------------|
-| `reserva.spec.js` (7) | La reserva sin cuenta de principio a fin, con el cuerpo del `POST` que espera la API; que con seguro la aseguradora se escribe a mano y es obligatoria; que solo se pueden pulsar las horas libres; que no se envía sin aceptar la privacidad; que un teléfono no español se rechaza sin llamar a la API, que un 409 se enseña sin romper el formulario, y que si otro paciente coge la hora mientras se rellena, la web lo dice con palabras de paciente y marca las horas que quedan |
+| `reserva.spec.js` (8) | La reserva sin cuenta de principio a fin, con el cuerpo del `POST` que espera la API; que con seguro la aseguradora se escribe a mano y es obligatoria; que solo se pueden pulsar las horas libres; que no se envía sin aceptar la privacidad; que un teléfono no español se rechaza sin llamar a la API, que un 409 se enseña sin romper el formulario, y que si otro paciente coge la hora mientras se rellena, la web lo dice con palabras de paciente y marca las horas que quedan; y que se avisa de llamar al 112 y no se ofrece «urgente» como tipo de consulta |
+| `agenda.spec.js` (2) | Que la agenda del médico empieza por hoy y deja los días anteriores al final, y que la demo no inventa citas en fin de semana |
 | `navegacion.spec.js` (9) | Que ninguna página pública enlaza a las herramientas internas ni habla del TFC, que un paciente con sesión tampoco las ve y que el médico sí las encuentra en el menú |
 | `portada.spec.js` (2) | Que sin agenda el recuadro del hero ofrece los centros en vez de un error, y que `reservar.html?centro=` marca el centro aunque no lleve fecha |
 | `letra-grande.spec.js` (6) | Que con la letra del navegador a 32 px ninguna página pública obliga a desplazarse en horizontal |
@@ -217,7 +218,7 @@ cobertura que no se corresponde:
 | Área | Estado |
 |------|--------|
 | **Cobertura medida** | No hay JaCoCo. No existe un porcentaje y no se debe citar ninguno |
-| **Frontend** | Solo la reserva sin cuenta tiene E2E. Login, «Mis citas», cancelación, el panel del médico y el resto de páginas, sin cubrir |
+| **Frontend** | La reserva sin cuenta tiene E2E completas; de la agenda del médico solo se prueba el orden. Login, «Mis citas», cancelación y el cuadro de mando, sin cubrir |
 | **Extremo a extremo** | Las E2E del CI usan una API simulada: ninguna prueba de navegador recorre frontend, backend y base de datos a la vez |
 | **MySQL** | El perfil existe y tiene sus migraciones, pero **el CI solo prueba PostgreSQL**: cada migración de MySQL viaja sin verificar |
 | **Carga y rendimiento** | Sin medir. El bloqueo pesimista se ha probado correcto, no rápido |

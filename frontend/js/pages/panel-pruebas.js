@@ -3,6 +3,7 @@
  */
 import apiClient from '../modules/api-client.js';
 import { html } from '../modules/html.js';
+import { agruparAgenda } from '../modules/agenda.js';
 
 const PANEL_SYNC_CHANNEL = 'dr-agramonte-citas';
 const SYNC_MS = 12_000;
@@ -70,6 +71,26 @@ async function loadMedicos() {
     }
 }
 
+function filaReserva(r) {
+    const cls = r.estado === 'CANCELADA' ? 'estado-cancelada' : 'estado-activa';
+    return html`<tr>
+        <td>#${r.citaId}</td>
+        <td><strong>${r.pacienteNombre}</strong><br><span class="muted">${r.pacienteEmail}</span></td>
+        <td>${r.pacienteTelefono || '—'}</td>
+        <td>${formatFecha(r.fechaHora)}</td>
+        <td>${r.motivo || '—'}</td>
+        <td><span class="estado-pill ${cls}">${estadoLabel(r.estado)}</span></td>
+        <td>${r.medicoNombre}</td>
+    </tr>`;
+}
+
+/** Un título y sus filas; nada si el grupo está vacío. */
+function grupoReservas(titulo, reservas) {
+    if (!reservas.length) return '';
+    const cabecera = html`<tr class="agenda-grupo"><th colspan="7" scope="colgroup">${titulo}</th></tr>`;
+    return cabecera + reservas.map(filaReserva).join('');
+}
+
 async function loadReservas() {
     const tbody = $('reservasBody');
     const empty = $('reservasEmpty');
@@ -90,26 +111,14 @@ async function loadReservas() {
         }
 
         empty.hidden = true;
-        let confirmadas = 0;
-        let canceladas = 0;
-        tbody.innerHTML = rows.map((r) => {
-            if (r.estado === 'CONFIRMADA' || r.estado === 'PENDIENTE') confirmadas++;
-            if (r.estado === 'CANCELADA') canceladas++;
-            const cls = r.estado === 'CANCELADA' ? 'estado-cancelada' : 'estado-activa';
-            return html`<tr>
-                <td>#${r.citaId}</td>
-                <td><strong>${r.pacienteNombre}</strong><br><span class="muted">${r.pacienteEmail}</span></td>
-                <td>${r.pacienteTelefono || '—'}</td>
-                <td>${formatFecha(r.fechaHora)}</td>
-                <td>${r.motivo || '—'}</td>
-                <td><span class="estado-pill ${cls}">${estadoLabel(r.estado)}</span></td>
-                <td>${r.medicoNombre}</td>
-            </tr>`;
-        }).join('');
+        const { proximas, anteriores } = agruparAgenda(rows);
+        tbody.innerHTML = grupoReservas('Hoy y próximos días', proximas)
+            + grupoReservas('Días anteriores', anteriores);
 
+        const contar = (...estados) => rows.filter((r) => estados.includes(r.estado)).length;
         $('statTotal').textContent = String(rows.length);
-        $('statConfirmadas').textContent = String(confirmadas);
-        $('statCanceladas').textContent = String(canceladas);
+        $('statConfirmadas').textContent = String(contar('CONFIRMADA', 'PENDIENTE'));
+        $('statCanceladas').textContent = String(contar('CANCELADA'));
     } catch (err) {
         console.warn(err);
         setConn(false, 'Sin conexión al API. Arranca docker compose up.');

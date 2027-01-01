@@ -52,11 +52,11 @@
     ];
     const MEDICOS = [{ id: 1, nombre: 'Dr. Juan Manuel Agramonte', especialidad: 'Medicina Interna' }];
 
-    /** Centro de una franja según el día (V6). null = no trabaja. */
+    /** Centro de una franja según el día: de lunes a viernes (V16). null = no trabaja. */
     function centroDeDia(d) {
         const dow = d.getDay(); // 0 domingo … 6 sábado
         if ([1, 2, 4].includes(dow)) return CENTROS[0];
-        if ([3, 5, 6].includes(dow)) return CENTROS[1];
+        if ([3, 5].includes(dow)) return CENTROS[1];
         return null;
     }
 
