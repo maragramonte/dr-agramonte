@@ -9,3 +9,7 @@ ae8e6cec140b9c51fdfedad0a9f4056930fbbc16:.env.prod.example:telegram-bot-api-toke
 35ceefa1ddc8109d231dfbb94e0bdf242d11d4e7:backend/src/test/java/com/saludybienestar/agramonte/security/JwtProviderTest.java:generic-api-key:22
 c56eb1ac1f6b338c8fb3af6796c9fc1bd5f07b06:.env.example:generic-api-key:2
 c56eb1ac1f6b338c8fb3af6796c9fc1bd5f07b06:frontend/js/pages/reserva.js:generic-api-key:17
+# Revisados el 01/01/2027: la contraseña inventada de un test y el nombre de una clave
+# de localStorage, los mismos de arriba en otros commits.
+8896947fc77b940dda92ada9c52d13623b7d87c2:backend/src/test/java/com/saludybienestar/agramonte/integration/ActivacionCuentaIntegrationTest.java:generic-api-key:309
+f215e710f222189a48bb47f58ff88be22c2b2d8c:frontend/js/pages/reserva.js:generic-api-key:15
