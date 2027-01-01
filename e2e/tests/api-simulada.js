@@ -15,8 +15,9 @@ export const MEDICO = { id: 1, nombre: 'Dr. Juan Manuel Agramonte', especialidad
  * @param {{status: number, message: string}} [opciones.errorAlReservar] fuerza un error en el POST
  * @param {boolean} [opciones.otroLaCogeAntes] el POST responde 409 como el backend y la
  *        hora deja de salir libre, como si otro paciente la hubiera reservado antes
+ * @param {object[]} [opciones.agenda] reservas que ve el médico en su agenda
  */
-export async function simularApi(page, { horasLibres = ['10:00', '10:30', '17:00'], errorAlReservar, otroLaCogeAntes } = {}) {
+export async function simularApi(page, { horasLibres = ['10:00', '10:30', '17:00'], errorAlReservar, otroLaCogeAntes, agenda = [] } = {}) {
     const registro = { reservas: [], noPrevistas: [] };
     const ocupadas = new Set();
     const citas = new Map();
@@ -54,6 +55,8 @@ export async function simularApi(page, { horasLibres = ['10:00', '10:30', '17:00
             citas.set(String(cita.id), { cita, token });
             return json({ cita, accesoToken: token }, 201);
         }
+
+        if (metodo === 'GET' && ruta === '/citas/agenda/reservas') return json(agenda);
 
         const publica = ruta.match(/^\/citas\/publica\/(\d+)$/);
         if (metodo === 'GET' && publica) {
