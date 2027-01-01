@@ -66,7 +66,7 @@ const textosVisibles = () => {
     return out;
 };
 
-for (const ruta of ['/index.html', '/servicios.html', '/sobre-mi.html', '/contacto.html', '/reservar.html', '/privacidad.html', '/activar.html', '/offline.html']) {
+for (const ruta of ['/index.html', '/servicios.html', '/sobre-mi.html', '/contacto.html', '/reservar.html', '/privacidad.html', '/aviso-legal.html', '/activar.html', '/offline.html']) {
     test(`${ruta}: en inglés no queda texto en castellano`, async ({ page }) => {
         await page.goto(ruta);
         await page.waitForLoadState('networkidle');

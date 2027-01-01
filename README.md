@@ -182,7 +182,7 @@ riesgos que un test no ve. Va aparte del CI y nunca bloquea el merge: si la API 
 no hay clave, avisa y termina en verde. El revisor tiene sus propias 15 pruebas, que se
 ejecutan antes, y si fallan no se publica nada en la PR.
 
-El frontend tiene 50 pruebas E2E con Playwright, y cada una se ejecuta en escritorio y en
+El frontend tiene 54 pruebas E2E con Playwright, y cada una se ejecuta en escritorio y en
 móvil. Cubren la reserva sin cuenta de principio a fin, que los pacientes no vean enlaces a
 las herramientas internas, que el calendario no deje elegir fines de semana ni festivos, la
 portada cuando la agenda no responde, que ninguna página se salga de la pantalla con la

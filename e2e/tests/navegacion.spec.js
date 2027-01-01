@@ -12,6 +12,7 @@ const PAGINAS_PUBLICAS = [
     '/contacto.html',
     '/reservar.html',
     '/privacidad.html',
+    '/aviso-legal.html',
 ];
 
 const INTERNAS = 'a[href$="estadisticas.html"], a[href$="offline.html"], a[href$="panel-pruebas.html"]';
