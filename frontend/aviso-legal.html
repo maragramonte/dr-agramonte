@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Titular de la web del Dr. Agramonte, sus datos profesionales como médico colegiado y las condiciones de uso del sitio.">
+    <meta name="author" content="Dr. Juan Manuel Agramonte">
+    <title data-i18n="legal.titulo-pagina">Aviso legal | Dr. Agramonte</title>
+    <!-- Fuera del buscador: es una página obligatoria, no una que alguien vaya a buscar.
+         Por eso tampoco está en el sitemap (scripts/seo-comprobar.mjs lo exige así). -->
+    <meta name="robots" content="noindex, follow">
+
+    
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="apple-touch-icon" href="icons/app-icon.svg">
+    <meta name="theme-color" content="#0F766E">
+    <link rel="canonical" href="https://demo-dragramonte.maragramonte.com/app/aviso-legal.html">
+    <meta property="og:site_name" content="Dr. Agramonte">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:url" content="https://demo-dragramonte.maragramonte.com/app/aviso-legal.html">
+    <meta property="og:title" content="Aviso legal | Dr. Agramonte">
+    <meta property="og:description" content="Titular de la web del Dr. Agramonte, sus datos profesionales como médico colegiado y las condiciones de uso del sitio.">
+    <meta property="og:image" content="https://demo-dragramonte.maragramonte.com/app/pictures/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dibujo a lápiz del Dr. Agramonte junto a su nombre y especialidad">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dr. Agramonte">
+    <link rel="stylesheet" href="vendor/fontawesome/css/iconos.min.css">
+    <link rel="stylesheet" href="css/dr-agramonte.css">
+    <link rel="stylesheet" href="css/pages-extra.css">
+    <script src="js/modules/theme-init.js"></script>
+    <script src="js/modules/i18n.js"></script>
+</head>
+<body>
+<!-- plantilla:cabecera (se genera desde plantillas/cabecera.html; no editar aquí) -->
+<header class="main-header" role="banner">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo-section">
+                <a href="index.html" class="logo-link">
+                    <div class="logo-text">
+                        <p class="logo-title">Dr. Agramonte</p>
+                        <p class="logo-subtitle" data-i18n="logo.subtitle">Especialista en Medicina Interna</p>
+                    </div>
+                </a>
+            </div>
+            <nav class="main-nav" aria-label="Navegación principal" data-i18n-attr="aria-label:t.navegacion-principal">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="sobre-mi.html" class="nav-link" data-i18n="nav.sobre">Sobre el Dr.</a></li>
+                    <li class="nav-item"><a href="servicios.html" class="nav-link" data-i18n="nav.servicios">Servicios</a></li>
+                    <li class="nav-item"><a href="contacto.html" class="nav-link" data-i18n="nav.contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="reservar.html" class="nav-cta" aria-label="Reservar cita" data-i18n-attr="aria-label:t.reservar-cita"><i class="fas fa-calendar-plus" aria-hidden="true"></i><span class="nav-cta-text" data-i18n="nav.reservar">Reservar cita</span></a>
+                <div class="header-utils">
+                    <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:t.idioma"><button type="button" class="lang-btn lang-btn--active" data-lang-btn="es" lang="es" title="Español" aria-pressed="true">ES</button><button type="button" class="lang-btn" data-lang-btn="ca" lang="ca" title="Català" aria-pressed="false">CA</button><button type="button" class="lang-btn" data-lang-btn="en" lang="en" title="English" aria-pressed="false">EN</button></div>
+                    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mega-menu" aria-label="Abrir el menú"><span class="nav-toggle-icon" aria-hidden="true"></span><span class="nav-toggle-text" data-i18n="nav.menu">Menú</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mapa completo del sitio. Vive en el header para que el botón «Menú» lo abra
+         a cualquier ancho: en escritorio se despliega en columnas y en móvil se
+         apila. Es HTML estático, no generado por JS, para que siga siendo navegable
+         e indexable aunque el script no llegue a cargar. -->
+    <div class="mega-menu" id="mega-menu" hidden>
+        <div class="mega-menu__inner">
+            <div class="mega-menu__group">
+                <h2 class="mega-menu__title" data-i18n="menu.consulta">La consulta</h2>
+                <ul class="mega-menu__list">
+                    <li><a href="index.html" class="mega-link"><i class="fas fa-home" aria-hidden="true"></i><span class="mega-link__text"><span class="mega-link__label" data-i18n="nav.inicio">Inicio</span><span class="mega-link__hint" data-i18n="menu.inicio.hint">Portada y resumen</span></span></a></li>
+                    <li><a href="sobre-mi.html" class="mega-link"><i class="fas fa-user-md" aria-hidden="true"></i><span class="mega-link__text"><span class="mega-link__label" data-i18n="t.el-dr-agramonte">El Dr. Agramonte</span><span class="mega-link__hint" data-i18n="menu.sobre.hint">Trayectoria y formación</span></span></a></li>
+                    <li><a href="servicios.html" class="mega-link"><i class="fas fa-stethoscope" aria-hidden="true"></i><span class="mega-link__text"><span class="mega-link__label" data-i18n="nav.servicios">Servicios</span><span class="mega-link__hint" data-i18n="menu.servicios.hint">Qué se atiende en consulta</span></span></a></li>
+                </ul>
+            </div>
+            <div class="mega-menu__group">
+                <h2 class="mega-menu__title" data-i18n="menu.citas">Citas</h2>
+                <ul class="mega-menu__list" data-auth-slot>
+                    <li><a href="reservar.html" class="mega-link mega-link--destacado"><i class="fas fa-calendar-plus" aria-hidden="true"></i><span class="mega-link__text"><span class="mega-link__label" data-i18n="nav.reservar">Reservar cita</span><span class="mega-link__hint" data-i18n="menu.reservar.hint">Elija centro, día y hora</span></span></a></li>
+                    <li><a href="contacto.html" class="mega-link"><i class="fas fa-envelope" aria-hidden="true"></i><span class="mega-link__text"><span class="mega-link__label" data-i18n="nav.contacto">Contacto</span><span class="mega-link__hint" data-i18n="menu.contacto.hint">Formulario y ubicación</span></span></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="mega-menu__pie">
+            <a href="privacidad.html" class="mega-menu__legal"><i class="fas fa-shield-alt" aria-hidden="true"></i> <span data-i18n="footer.privacidad">Política de Privacidad</span></a>
+            <a href="aviso-legal.html" class="mega-menu__legal"><i class="fas fa-gavel" aria-hidden="true"></i> <span data-i18n="footer.aviso-legal">Aviso legal</span></a>
+            <!-- Copia del selector de idioma para los anchos en los que no cabe en la barra. -->
+            <div class="lang-switch lang-switch--menu" role="group" aria-label="Idioma" data-i18n-attr="aria-label:t.idioma"><button type="button" class="lang-btn lang-btn--active" data-lang-btn="es" lang="es" title="Español" aria-pressed="true">ES</button><button type="button" class="lang-btn" data-lang-btn="ca" lang="ca" title="Català" aria-pressed="false">CA</button><button type="button" class="lang-btn" data-lang-btn="en" lang="en" title="English" aria-pressed="false">EN</button></div>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Activar modo oscuro" title="Cambiar tema claro / oscuro" aria-pressed="false"><i class="fas fa-moon" id="themeToggleIcon" aria-hidden="true"></i></button>
+        </div>
+    </div>
+</header>
+<!-- /plantilla:cabecera -->
+
+<section class="page-hero page-hero--compact"><div class="container"><div class="page-hero page-hero--compact-content"><div class="page-hero-badge"><i class="fas fa-gavel"></i><span data-i18n="legal.badge">Información legal · LSSI-CE</span></div><h1 data-i18n="legal.h1">Aviso legal</h1><p data-i18n="legal.subtitulo">Quién está detrás de esta web y en qué condiciones puede usarla</p></div></div></section>
+
+<main class="container">
+    <!-- Los datos personales y profesionales no se traducen: van fuera de data-i18n,
+         una sola vez. Los [PENDIENTE] hay que rellenarlos antes de publicar. -->
+    <p class="privacy-intro" data-i18n="legal.intro">Esta página recoge los datos que la Ley 34/2002, de servicios de la sociedad de la información (LSSI-CE), obliga a publicar al titular de una web, y las condiciones de uso de esta.</p>
+    <div class="privacy-grid">
+        <div id="titular" class="privacy-card active"><div class="privacy-card-header"><div class="privacy-card-icon"><i class="fas fa-id-card"></i></div><h3 data-i18n="legal.titular">Titular del sitio web</h3></div><p><strong data-i18n="legal.nombre">Nombre:</strong> <span translate="no">Juan Manuel Agramonte Buchó</span><br><strong data-i18n="legal.nif">NIF:</strong> <span class="dato-pendiente" translate="no">[PENDIENTE: NIF]</span><br><strong data-i18n="legal.domicilio">Domicilio:</strong> <span class="dato-pendiente" translate="no">[PENDIENTE: dirección de la consulta]</span><br><strong data-i18n="legal.correo">Correo:</strong> <a href="mailto:consultas@dragramonte.com" translate="no">consultas@dragramonte.com</a></p></div>
+        <div id="profesionales" class="privacy-card active"><div class="privacy-card-header"><div class="privacy-card-icon"><i class="fas fa-user-md"></i></div><h3 data-i18n="legal.profesionales">Datos profesionales</h3></div><p><strong data-i18n="legal.profesion">Profesión:</strong> <span data-i18n="legal.profesion-valor">Médico especialista en Medicina Interna</span><br><strong data-i18n="legal.colegio">Colegio profesional:</strong> <span translate="no">Col·legi Oficial de Metges de les Illes Balears (COMIB)</span><br><strong data-i18n="legal.colegiado">Número de colegiado:</strong> <span class="dato-pendiente" translate="no">[PENDIENTE: número de colegiado]</span><br><strong data-i18n="legal.titulo-academico">Título y Estado que lo expidió:</strong> <span class="dato-pendiente" translate="no">[PENDIENTE: título y país]</span></p><p data-i18n="legal.normas">La profesión médica está sujeta a estas normas, que puede consultar gratis:</p><ul><li data-i18n-html="legal.ley44"><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-21340" rel="noopener">Ley 44/2003</a>, de ordenación de las profesiones sanitarias.</li><li data-i18n-html="legal.deontologia">El <a href="https://www.cgcom.es/" rel="noopener">Código de Deontología Médica</a> de la Organización Médica Colegial.</li></ul></div>
+        <div id="uso" class="privacy-card active"><div class="privacy-card-header"><div class="privacy-card-icon"><i class="fas fa-info-circle"></i></div><h3 data-i18n="legal.uso">Uso del sitio</h3></div><p data-i18n="legal.uso-1">Esta web presenta la consulta del Dr. Agramonte y permite pedir, cambiar y cancelar citas presenciales. No se cobra nada en ella ni se presta asistencia médica a distancia.</p><p data-i18n="legal.uso-2">Los contenidos de salud son información general y no sustituyen a una consulta. Ante una urgencia, llame al 112.</p></div>
+        <div id="propiedad" class="privacy-card active"><div class="privacy-card-header"><div class="privacy-card-icon"><i class="fas fa-pen"></i></div><h3 data-i18n="legal.propiedad">Propiedad intelectual</h3></div><p data-i18n="legal.propiedad-1">Los textos e imágenes de esta web pertenecen al Dr. Agramonte. Se pueden citar y enlazar, pero no copiar para hacerlos pasar por propios ni usarlos con fines comerciales sin permiso escrito.</p><p data-i18n="legal.propiedad-2">Diseño y desarrollo: Mar Agramonte. El código de la web tiene todos los derechos reservados.</p></div>
+        <div id="enlaces" class="privacy-card active"><div class="privacy-card-header"><div class="privacy-card-icon"><i class="fas fa-external-link-alt"></i></div><h3 data-i18n="legal.enlaces">Enlaces a otros sitios</h3></div><p data-i18n="legal.enlaces-1">La web enlaza a sitios ajenos, como Doctoralia. Al seguir uno de esos enlaces sale de esta web y pasan a aplicarse sus condiciones y su política de privacidad.</p></div>
+        <div id="responsabilidad" class="privacy-card active"><div class="privacy-card-header"><div class="privacy-card-icon"><i class="fas fa-exclamation-circle"></i></div><h3 data-i18n="legal.responsabilidad">Responsabilidad</h3></div><p data-i18n-html="legal.responsabilidad-1">Procuramos que horarios, centros y servicios estén al día, pero puede haber errores. Si ve alguno, escríbanos a <a href="mailto:consultas@dragramonte.com" translate="no">consultas@dragramonte.com</a>.</p></div>
+        <div id="legislacion" class="privacy-card active"><div class="privacy-card-header"><div class="privacy-card-icon"><i class="fas fa-gavel"></i></div><h3 data-i18n="legal.legislacion">Legislación aplicable</h3></div><p data-i18n="legal.legislacion-1">Estas condiciones se rigen por la legislación española. En los conflictos con pacientes como personas consumidoras, decide el juzgado que fije la ley.</p></div>
+    </div>
+    <div class="update-banner"><i class="fas fa-calendar-alt"></i><p data-i18n-html="legal.actualizacion"><strong>Última actualización:</strong> Diciembre de 2026</p></div>
+</main>
+
+<!-- plantilla:pie (se genera desde plantillas/pie.html; no editar aquí) -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section"><h3>Dr. Agramonte</h3><p data-i18n="footer.especialista">Especialista en Medicina Interna</p><p data-i18n="footer.ubicacion">Palma de Mallorca, Islas Baleares</p></div>
+        <div class="footer-section"><h3 data-i18n="footer.horario">Horario</h3><p><strong data-i18n="footer.lunVie">Lunes a viernes</strong><br>9:00 - 14:00<br>16:00 - 19:00</p><p><strong data-i18n="footer.finde">Fines de semana y festivos</strong><br><span data-i18n="footer.cerrado">Cerrado</span></p></div>
+        <div class="footer-section"><h3 data-i18n="footer.enlaces">Enlaces</h3><a href="sobre-mi.html" data-i18n="t.el-dr-agramonte">El Dr. Agramonte</a><a href="servicios.html" data-i18n="nav.servicios">Servicios</a><a href="reservar.html" data-i18n="nav.reservar">Reservar cita</a><a href="contacto.html" data-i18n="nav.contacto">Contacto</a></div>
+    </div>
+    <div class="footer-bottom"><p><span data-i18n="footer.copyright">© 2026 Dr. Juan Manuel Agramonte.</span> <a href="privacidad.html" data-i18n="footer.privacidad">Política de Privacidad</a> · <a href="aviso-legal.html" data-i18n="footer.aviso-legal">Aviso legal</a></p></div>
+</footer>
+<!-- /plantilla:pie -->
+
+<script src="js/modules/api-config.js"></script>
+<script src="js/modules/auth-ui.js" defer></script>
+<script src="js/pages/dr-agramonte.js" defer></script>
+</body>
+</html>
