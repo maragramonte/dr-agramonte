@@ -169,3 +169,11 @@ test('si otro paciente coge la hora antes, se avisa y se enseñan las que quedan
     await expect(page.locator('#slotsGrid .slot.selected')).toHaveCount(0);
     await expect(page.locator('#slotsGrid .slot', { hasText: '10:30' })).toBeEnabled();
 });
+
+test('avisa de que no se atienden urgencias y no las ofrece como tipo de consulta', async ({ page }) => {
+    await page.goto('/reservar.html');
+
+    await expect(page.locator('#avisoUrgencias')).toBeVisible();
+    await expect(page.locator('#avisoUrgencias')).toContainText('112');
+    await expect(page.locator('#tipoConsulta option', { hasText: /urgen/i })).toHaveCount(0);
+});
