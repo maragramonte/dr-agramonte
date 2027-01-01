@@ -63,7 +63,7 @@ services:
     depends_on:
       - mysql
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/dr_agramonte?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/dr_agramonte?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Europe/Madrid
       DB_USER: root
       DB_PASSWORD: root
       JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me-please-32charsmin}

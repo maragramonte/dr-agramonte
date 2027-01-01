@@ -11,7 +11,6 @@ const urlsToCache = [
     '/sobre-mi.html',
     '/testimonios.html',
     '/privacidad.html',
-    '/aviso-legal.html',
     '/offline.html',
     '/css/dr-agramonte.css',
     '/css/pages-extra.css',

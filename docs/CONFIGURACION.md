@@ -29,6 +29,9 @@ del fichero: [DESPLIEGUE-VPS.md](DESPLIEGUE-VPS.md).
 Los valores de `.env.example` son marcadores de posición, no secretos reales: hay que
 sustituirlos antes de levantar nada.
 
+La zona horaria no se configura: la aplicación usa siempre la de la consulta
+(`Europe/Madrid`), aunque el servidor esté en UTC.
+
 ---
 
 ## Los canales son opcionales

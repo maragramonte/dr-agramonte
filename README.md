@@ -164,7 +164,7 @@ cd backend && mvn test
 cd e2e && npm ci && npm test   # E2E del frontend (la primera vez: npx playwright install chromium)
 ```
 
-El backend tiene 138 pruebas en tres niveles: 82 unitarias, 33 de la capa REST
+El backend tiene 139 pruebas en tres niveles: 83 unitarias, 33 de la capa REST
 (`@WebMvcTest` con la `SecurityConfig` real) y 23 de integración contra un PostgreSQL
 levantado con Testcontainers. Las de correo usan GreenMail, un SMTP en memoria, y sacan el
 token del correo que de verdad ha llegado.
@@ -182,7 +182,7 @@ riesgos que un test no ve. Va aparte del CI y nunca bloquea el merge: si la API 
 no hay clave, avisa y termina en verde. El revisor tiene sus propias 15 pruebas, que se
 ejecutan antes, y si fallan no se publica nada en la PR.
 
-El frontend tiene 54 pruebas E2E con Playwright, y cada una se ejecuta en escritorio y en
+El frontend tiene 50 pruebas E2E con Playwright, y cada una se ejecuta en escritorio y en
 móvil. Cubren la reserva sin cuenta de principio a fin, que los pacientes no vean enlaces a
 las herramientas internas, que el calendario no deje elegir fines de semana ni festivos, la
 portada cuando la agenda no responde, que ninguna página se salga de la pantalla con la
