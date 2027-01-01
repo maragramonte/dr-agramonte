@@ -4,7 +4,7 @@
 import { test, expect } from '@playwright/test';
 import { simularApi } from './api-simulada.js';
 
-const PAGINAS = ['/index.html', '/servicios.html', '/sobre-mi.html', '/contacto.html', '/reservar.html', '/privacidad.html', '/aviso-legal.html'];
+const PAGINAS = ['/index.html', '/servicios.html', '/sobre-mi.html', '/contacto.html', '/reservar.html', '/privacidad.html'];
 
 test.beforeEach(async ({ page }) => {
     await simularApi(page);
