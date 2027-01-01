@@ -24,12 +24,12 @@ lugar de fallar (`@Testcontainers(disabledWithoutDocker = true)`).
 
 ## El conjunto, en números
 
-**138 pruebas** en 23 clases. El recuento sale de contar las anotaciones `@Test` y
+**139 pruebas** en 24 clases. El recuento sale de contar las anotaciones `@Test` y
 `@ParameterizedTest` del árbol `backend/src/test`.
 
 | Nivel | Pruebas | Qué verifica | Necesita Docker |
 |-------|---------|--------------|-----------------|
-| Unitarias de servicio y componentes | 82 | Lógica de negocio aislada, con dobles de prueba | No |
+| Unitarias de servicio y componentes | 83 | Lógica de negocio aislada, con dobles de prueba | No |
 | Web (`@WebMvcTest`) | 33 | Capa REST con la `SecurityConfig` real: roles, códigos, validación | No |
 | Integración (Testcontainers) | 23 | El sistema completo contra un PostgreSQL real | **Sí** |
 

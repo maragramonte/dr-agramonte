@@ -164,7 +164,7 @@ cd backend && mvn test
 cd e2e && npm ci && npm test   # E2E del frontend (la primera vez: npx playwright install chromium)
 ```
 
-El backend tiene 138 pruebas en tres niveles: 82 unitarias, 33 de la capa REST
+El backend tiene 139 pruebas en tres niveles: 83 unitarias, 33 de la capa REST
 (`@WebMvcTest` con la `SecurityConfig` real) y 23 de integración contra un PostgreSQL
 levantado con Testcontainers. Las de correo usan GreenMail, un SMTP en memoria, y sacan el
 token del correo que de verdad ha llegado.
